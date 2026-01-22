@@ -1,0 +1,93 @@
+[gd_scene load_steps=5 format=3 uid="uid://swcb8q32cvqi"]
+
+[ext_resource type="Script" uid="uid://c1bfau31nfqio" path="res://survivors_game.gd" id="1_l26od"]
+[ext_resource type="PackedScene" uid="uid://c1sx7bic4uhdj" path="res://player.tscn" id="1_y3pti"]
+[ext_resource type="PackedScene" uid="uid://dq3r015sr1uql" path="res://pine_tree.tscn" id="2_l26od"]
+
+[sub_resource type="Curve2D" id="Curve2D_l26od"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -99, -107, 0, 0, 0, 0, 2051, -109, 0, 0, 0, 0, 2049, 1173, 0, 0, 0, 0, -102, 1168, 0, 0, 0, 0, -99, -107)
+}
+point_count = 5
+
+[node name="Game" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_l26od")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -11
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+offset_right = 1937.0
+offset_bottom = 1099.0
+
+[node name="Player" parent="." instance=ExtResource("1_y3pti")]
+position = Vector2(974, 537)
+
+[node name="Path2D" type="Path2D" parent="Player"]
+position = Vector2(-974, -537)
+curve = SubResource("Curve2D_l26od")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Player/Path2D"]
+unique_name_in_owner = true
+position = Vector2(-99, -107)
+rotation = -0.0009302323
+
+[node name="PineTree" parent="." instance=ExtResource("2_l26od")]
+position = Vector2(371, 797)
+
+[node name="PineTree2" parent="." instance=ExtResource("2_l26od")]
+position = Vector2(489, 226)
+
+[node name="PineTree3" parent="." instance=ExtResource("2_l26od")]
+position = Vector2(1557, 240)
+
+[node name="PineTree4" parent="." instance=ExtResource("2_l26od")]
+position = Vector2(1510, 269)
+
+[node name="PineTree5" parent="." instance=ExtResource("2_l26od")]
+position = Vector2(1354, 803)
+
+[node name="PineTree6" parent="." instance=ExtResource("2_l26od")]
+position = Vector2(1584, 538)
+
+[node name="PineTree7" parent="." instance=ExtResource("2_l26od")]
+position = Vector2(773, 949)
+
+[node name="PineTree8" parent="." instance=ExtResource("2_l26od")]
+position = Vector2(812, 994)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.3
+autostart = true
+
+[node name="GameOver" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GameOver"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21176471, 0, 0, 0.49803922)
+
+[node name="Label" type="Label" parent="GameOver/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -11.5
+offset_right = 46.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 155
+text = "GAME OVER"
+
+[connection signal="health_depleted" from="Player" to="." method="_on_player_health_depleted"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

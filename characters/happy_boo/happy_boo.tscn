@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://pbmyh1qru7p"]
+
+[ext_resource type="Script" uid="uid://bj7buyff1tobm" path="res://characters/happy_boo/happy_boo.gd" id="1_kg7lb"]
+[ext_resource type="Texture2D" uid="uid://cga5xt6gaaoat" path="res://characters/Tank/TankBody.png" id="2_4qf5x"]
+[ext_resource type="Texture2D" uid="uid://b7rhtttevhxtj" path="res://characters/ground_shadow.png" id="2_62bos"]
+[ext_resource type="Texture2D" uid="uid://b35fovvxulv6g" path="res://characters/Tank/Turret.png" id="3_c5xj7"]
+
+[node name="HappyBoo" type="Node2D"]
+script = ExtResource("1_kg7lb")
+
+[node name="GroundShadow" type="Sprite2D" parent="."]
+modulate = Color(0.898039, 0.878431, 0.831373, 1)
+z_index = -1
+z_as_relative = false
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_62bos")
+metadata/_edit_lock_ = true
+
+[node name="Colorizer" type="Node2D" parent="."]
+modulate = Color(1, 0.572549, 0.176471, 1)
+
+[node name="Body" type="Sprite2D" parent="Colorizer"]
+texture = ExtResource("2_4qf5x")
+
+[node name="Turret" type="Sprite2D" parent="Colorizer"]
+texture = ExtResource("3_c5xj7")
